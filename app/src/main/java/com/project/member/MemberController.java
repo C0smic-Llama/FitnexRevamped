@@ -7,7 +7,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
+
 
 @RestController
 @RequestMapping("/members")
@@ -22,8 +25,13 @@ public class MemberController {
         return ResponseEntity.status(HttpStatus.CREATED).body(MemberResponseDTO.from(service.register(req.name(), req.email())));
     }
 
+
     @GetMapping
-    MemberResponseDTO get(@PathVariable
+    List<MemberResponseDTO> getAllMembers(){
+        return service.getAll().stream().map(MemberResponseDTO::from).toList();
+    }
+    @GetMapping("/{id}")
+    MemberResponseDTO get(@PathVariable("id")
                           UUID id){
         return MemberResponseDTO.from(service.get(id));
     }

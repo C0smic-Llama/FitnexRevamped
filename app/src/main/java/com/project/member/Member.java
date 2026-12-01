@@ -36,6 +36,9 @@ public class Member {
     @Column(nullable = false)
     private Instant createdAt;
 
+    @Column(nullable = false)
+    private Instant updatedAt;
+
 
     public Member(String name, String email){
        this.id = UUID.randomUUID();
@@ -43,6 +46,7 @@ public class Member {
        this.email = email;
        this.status = "ACTIVE";
        this.createdAt  = Instant.now();
+       this.updatedAt = Instant.now();
     }
 
 }

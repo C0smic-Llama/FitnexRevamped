@@ -9,6 +9,8 @@ import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -29,6 +31,10 @@ public class MemberRegistrationSevice {
     @Transactional(readOnly = true)
     public Member get(UUID id){
         return members.findById(id).orElseThrow(()-> new ResourceNotFoundException("Member "+id+ " not found"));
+    }
+
+    public List<Member> getAll(){
+        return new ArrayList<>(members.findAll());
     }
 
 }

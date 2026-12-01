@@ -1,4 +1,4 @@
-CREATE TABLE member_db.invoices
+CREATE TABLE payment_db.invoices
 (
     id              uuid PRIMARY KEY,
     subscription_id uuid        NOT NULL,
@@ -12,10 +12,10 @@ CREATE TABLE member_db.invoices
 
 );
 
-CREATE TABLE member_db.payments
+CREATE TABLE payment_db.payments
 (
     id                  uuid PRIMARY KEY,
-    invoice_id          uuid         NOT NULL REFERENCES member_db.invoices (id),
+    invoice_id          uuid         NOT NULL REFERENCES payment_db.invoices (id),
     provider_payment_id varchar(100) NOT NULL UNIQUE,
     amount              bigint       NOT NULL,
     status              varchar(20)  NOT NULL,

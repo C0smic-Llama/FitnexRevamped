@@ -1,4 +1,4 @@
-CREATE TABLE member_db.plans
+CREATE TABLE membership_db.plans
 (
     id       uuid PRIMARY KEY,
     name     varchar(100) NOT NULL,
@@ -8,7 +8,7 @@ CREATE TABLE member_db.plans
     active   boolean      NOT NULL DEFAULT TRUE
 );
 
-CREATE TABLE member_db.known_members
+CREATE TABLE membership_db.known_members
 (
     member_id     uuid PRIMARY KEY,
     name          varchar(50)  NOT NULL,
@@ -17,11 +17,11 @@ CREATE TABLE member_db.known_members
     received_at   timestamptz  NOT NULL
 );
 
-CREATE TABLE member_db.subscriptions
+CREATE TABLE membership_db.subscriptions
 (
     id           uuid PRIMARY KEY,
-    member_id    uuid        NOT NULL REFERENCES member_db.known_members (member_id),
-    plan_id      uuid        NOT NULL REFERENCES member_db.plans (id),
+    member_id    uuid        NOT NULL REFERENCES membership_db.known_members (member_id),
+    plan_id      uuid        NOT NULL REFERENCES membership_db.plans (id),
     status       varchar(20) NOT NULL,
     amount       bigint      NOT NULL,
     invoice_id   uuid,

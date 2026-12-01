@@ -25,6 +25,6 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
 
         }finally {
             MDC.remove(CorrelationId.MDC_KEY);
-        }
+        } 
     }
 }
