@@ -25,7 +25,7 @@ public class PaymentService {
     private final PaymentRepository payments;
     private final EventPublisher events;
 
-    @Transactional(readOnly = true)
+    @Transactional
     public Result recordPayment(UUID invoiceId, String providerPaymentId) {
         Optional<Payment> existing = payments.findByProviderPaymentId(providerPaymentId);
         if (existing.isPresent()) {
