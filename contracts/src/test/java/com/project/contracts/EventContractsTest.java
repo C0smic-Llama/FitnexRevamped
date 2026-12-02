@@ -51,9 +51,9 @@ class EventContractsTest {
     @Test
     void paymentSucceededRoundTrip() {
         roundTrip(EventType.PAYMENT_COMPLETED,
-                new PaymentSuccessfull(UUID.randomUUID(), UUID.randomUUID(), UUID.randomUUID(),
+                new PaymentSuccessful(UUID.randomUUID(), UUID.randomUUID(), UUID.randomUUID(),
                         150000L),
-                new TypeReference<EventEnvelope<PaymentSuccessfull>>() {});
+                new TypeReference<EventEnvelope<PaymentSuccessful>>() {});
     }
 
     @Test

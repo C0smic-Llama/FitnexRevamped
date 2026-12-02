@@ -31,7 +31,7 @@ public class Member {
     private String cognitoSub;
 
     @Column(nullable = false)
-    private String status;
+    private MemberStatus status;
 
     @Column(nullable = false)
     private Instant createdAt;
@@ -39,14 +39,27 @@ public class Member {
     @Column(nullable = false)
     private Instant updatedAt;
 
+    public enum MemberStatus {
+        REGISTERED,
+        ACTIVE,
+        INACTIVE
+    }
 
-    public Member(String name, String email){
-       this.id = UUID.randomUUID();
-       this.name = name;
-       this.email = email;
-       this.status = "ACTIVE";
-       this.createdAt  = Instant.now();
-       this.updatedAt = Instant.now();
+    public Member(String name, String email) {
+        this.id = UUID.randomUUID();
+        this.name = name;
+        this.email = email;
+        this.status = MemberStatus.REGISTERED;
+        this.createdAt = Instant.now();
+        this.updatedAt = this.createdAt;
+    }
+
+    public boolean activate() {
+        if (status == MemberStatus.ACTIVE)
+            return false;
+        status = MemberStatus.ACTIVE;
+        updatedAt = Instant.now();
+        return true;
     }
 
 }

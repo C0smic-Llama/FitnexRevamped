@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import java.util.TimeZone;
 
 @SpringBootApplication
-public class FitnexApplication {
+public class   FitnexApplication {
     static void main(String[] args){
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
         SpringApplication.run(FitnexApplication.class,args);

@@ -3,8 +3,8 @@ package com.project.contracts;
 public enum EventType {
     MEMBER_REGISTERED("MemberRegistered","member-events",MemberRegistered.class),
     MEMBERSHIP_PENDING("MembershipPending","membership-events", MembershipPending.class),
-    INVOICE_GENERATED("InvoiceCreated","payment-events", InvoiceCreated.class),
-    PAYMENT_COMPLETED("PaymentSuccessful", "payment-events", PaymentSuccessfull.class),
+    INVOICE_CREATED("InvoiceCreated","payment-events", InvoiceCreated.class),
+    PAYMENT_SUCCESSFUL("PaymentSuccessful", "payment-events", PaymentSuccessful.class),
     MEMBERSHIP_ACTIVATED("MembershipActivated","membership-events", MembershipActivated.class);
 
     private final String wireName;

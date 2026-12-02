@@ -2,7 +2,7 @@ package com.project.membership;
 
 import com.project.contracts.InvoiceCreated;
 import com.project.contracts.MembershipActivated;
-import com.project.contracts.PaymentSuccessfull;
+import com.project.contracts.PaymentSuccessful;
 import com.project.platform.EventHandlerSupport;
 import com.project.platform.EventPublisher;
 import com.project.platform.LocalEvent;
@@ -38,7 +38,7 @@ import java.util.UUID;
         @Async
         @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
         @Transactional(propagation = Propagation.REQUIRES_NEW)
-        public void onPaymentSucceeded(LocalEvent<PaymentSuccessfull> event) {
+        public void onPaymentSucceeded(LocalEvent<PaymentSuccessful> event) {
             EventHandlerSupport.handle(event.envelope(), e -> {
                 Subscription s = load(e.subscriptionID());
                 if (s.activate()) {

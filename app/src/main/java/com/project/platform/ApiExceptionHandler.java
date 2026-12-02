@@ -11,6 +11,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.util.stream.Collectors;
 
@@ -31,6 +32,16 @@ public class ApiExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     ProblemDetail unreadable(HttpMessageNotReadableException ex) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Malformed or unreadable request body");
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    ProblemDetail badPathValue(MethodArgumentTypeMismatchException ex){
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,"Invalid value for '"+ex.getName()+"'");
+    }
+
+    @ExceptionHandler(InvoiceAlreadyPaidException.class)
+    ProblemDetail invoiceAlreadyPaid(InvoiceAlreadyPaidException ex){
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,ex.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -59,6 +70,8 @@ public class ApiExceptionHandler {
             return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "User already exists");
         if (root.contains("uq_subscriptions_open_per_member"))
             return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "This member already has an open subscription");
+        if(root.contains("payments_provider_payment_id_key"))
+            return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "This payment provider id was already recorded");
 
         log.error("Unhandled conflict error", ex);
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Unhandled conflict error, check it out");
